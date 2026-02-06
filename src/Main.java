@@ -1,4 +1,6 @@
+import br.com.dio.desafio.dominio.BootCamp;
 import br.com.dio.desafio.dominio.Curso;
+import br.com.dio.desafio.dominio.Dev;
 import br.com.dio.desafio.dominio.Mentoria;
 
 import java.time.LocalDate;
@@ -28,9 +30,39 @@ public class Main {
         mentoria2.setDescricao("Mentoria Javascript");
         mentoria2.setData(LocalDate.now());
 
-        System.out.println(curso2);
-        System.out.println(curso1);
-        System.out.println(mentoria1);
-        System.out.println(mentoria2);
+        BootCamp bootCamp = new BootCamp();
+        bootCamp.setNome("BootCamp Java Developer");
+        bootCamp.setDescricao("BootCamp Java Developer como foco no JDK 21");
+        bootCamp.getConteudos().add(curso1);
+        bootCamp.getConteudos().add(curso2);
+        bootCamp.getConteudos().add(mentoria1);
+
+        Dev devJose = new Dev();
+        devJose.setNome("José Luiz");
+        devJose.inscreverBootCamp(bootCamp);
+        System.out.println("Conteúdos Inscritos de José: " + devJose.getConteudosInscritos());
+        devJose.progredir();
+        devJose.progredir();
+        System.out.println("Conteúdos Concluídos de José: " + devJose.getConteudosConcluidos());
+        System.out.println("Total de XP de José: " + devJose.calcularTotalXP());
+
+        System.out.println("=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+");
+
+        Dev devPietro = new Dev();
+        devPietro.setNome("Pietro");
+        devPietro.inscreverBootCamp(bootCamp);
+        System.out.println("Conteúdos Inscritos de pietro : " + devPietro.getConteudosInscritos());
+        devPietro.progredir();
+        devPietro.progredir();
+        devPietro.progredir();
+        System.out.println("Conteúdos Concluídos de pietro : " + devPietro.getConteudosConcluidos());
+        System.out.println("Total de XP de pietro : " + devPietro.calcularTotalXP());
+
+//        System.out.println(curso2);
+//        System.out.println(curso1);
+//        System.out.println(mentoria1);
+//        System.out.println(mentoria2);
+
+
     }
 }
